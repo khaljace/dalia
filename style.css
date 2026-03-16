@@ -1,0 +1,221 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#2a0a4a,#5e2b97,#8a4fff);
+min-height:100vh;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* CENTER LANDING */
+
+.center{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+gap:20px;
+padding:20px;
+}
+
+/* HEADINGS */
+
+h1{
+font-size:clamp(1.8rem,5vw,3rem);
+letter-spacing:1px;
+}
+
+p{
+font-size:clamp(1rem,3vw,1.2rem);
+opacity:.9;
+}
+
+/* BUTTON */
+
+button{
+padding:14px 34px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#b36bff,#8a4fff);
+color:white;
+cursor:pointer;
+transition:all .3s ease;
+box-shadow:0 0 15px rgba(200,150,255,.7);
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px rgba(200,150,255,1);
+}
+
+/* HIDDEN SECTIONS */
+
+.hidden{
+display:none;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:700px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* MAIN PHOTO */
+
+.main-photo{
+width:100%;
+max-width:400px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* MESSAGE BOX */
+
+.message-box{
+height:220px;
+overflow-y:auto;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+line-height:1.6;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+/* GALLERY */
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* PHOTO CARD */
+
+.card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.05); /* optional */
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,.4);
+  transition: transform 0.4s;
+}
+
+.card:hover{
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* IMAGE */
+.card img{
+  width: 100%;
+  height: 200px; /* fixed height */
+  object-fit: cover; /* keeps image proportion while filling space */
+}
+
+/* CAPTION */
+.card p{
+  margin: 10px;
+  font-size: 14px;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* FLOATING HEARTS */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:#c084fc;
+transform:rotate(45deg);
+animation:floatUp 8s linear infinite;
+opacity:.7;
+}
+
+.heart:before,
+.heart:after{
+content:'';
+position:absolute;
+width:20px;
+height:20px;
+background:#c084fc;
+border-radius:50%;
+}
+
+.heart:before{
+top:-10px;
+left:0;
+}
+
+.heart:after{
+left:-10px;
+top:0;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(100vh) rotate(45deg);
+opacity:0;
+}
+
+50%{
+opacity:.8;
+}
+
+100%{
+transform:translateY(-10vh) rotate(45deg);
+opacity:0;
+}
+
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width:600px){
+
+.container{
+padding:20px;
+}
+
+.gallery{
+padding:20px;
+}
+
+button{
+width:80%;
+max-width:250px;
+}
+
+.message-box{
+height:200px;
+}
+
+}
